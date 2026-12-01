@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8fa">
+  <meta name="description" content="Nails & Beauty — cursos, inspiração e profissionalização em nail design.">
+  <title>Nails & Beauty | Do primeiro passo à profissionalização</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--pink:#f6dce5;--soft:#fff1f5;--rose:#c77d91;--deep:#a95770;--gold:#c7a56a;--champagne:#ead9bd;--brown:#49363a;--cream:#fffaf8}
+    *{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--brown)}
+    h1,h2,h3,.serif{font-family:'Playfair Display',serif}
+    .nav-glass{background:rgba(255,250,248,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(199,125,145,.15)}
+    .btn-primary{background:linear-gradient(135deg,#c77d91,#aa5e76);color:white;box-shadow:0 10px 25px #c77d9130;transition:.25s}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px #c77d9145}
+    .btn-outline{border:1px solid var(--rose);color:var(--deep);transition:.25s}
+    .btn-outline:hover{background:var(--soft)}
+    .gold-line{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+    .course-card,.review-card{background:white;border:1px solid #f1e3e6;box-shadow:0 12px 35px #67434b0b;transition:.25s}
+    .course-card:hover,.review-card:hover{transform:translateY(-5px);box-shadow:0 18px 42px #67434b14}
+    .gallery-img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .gallery-card:hover .gallery-img{transform:scale(1.07)}
+    .gallery-card{overflow:hidden;position:relative;border-radius:1.2rem;background:#f5e7eb}
+    .filter.active{background:var(--deep);color:#fff}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:none}
+    .star{color:var(--gold)}
+    .faq-answer{max-height:0;overflow:hidden;transition:max-height .3s ease}
+    .faq-item.open .faq-answer{max-height:220px}
+    .faq-item.open .faq-plus{transform:rotate(45deg)}
+    .faq-plus{transition:transform .25s}
+    input,textarea,select{outline:none}
+    input:focus,textarea:focus,select:focus{border-color:var(--rose)!important;box-shadow:0 0 0 3px #c77d9120}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+<header class="fixed top-0 inset-x-0 z-50 nav-glass">
+  <nav class="max-w-7xl mx-auto px-5 lg:px-8 h-[78px] flex items-center justify-between">
+    <a href="#inicio" class="flex items-center gap-3" aria-label="Nails & Beauty — início">
+      <svg width="42" height="42" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M19 43c-3-5-4-11-2-17l4-11c1-3 5-2 5 1l-2 11 5-17c1-3 5-2 5 1l-3 17 6-13c2-3 6-1 4 2l-6 16 7-8c3-3 6 0 4 3L34 46c-4 5-11 6-15-3Z" stroke="#A95770" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="m48 8 1.8 4.2L54 14l-4.2 1.8L48 20l-1.8-4.2L42 14l4.2-1.8L48 8Z" fill="#C7A56A"/>
+      </svg>
+      <span class="leading-tight"><span class="serif text-[21px] tracking-wide text-[#49363a]">NAILS <span class="text-[#bd788c]">&</span> BEAUTY</span><span class="block text-[9px] tracking-[.32em] text-[#a95770]">ACADEMY & INSPIRATION</span></span>
+    </a>
+    <div class="hidden lg:flex items-center gap-7 text-sm font-medium">
+      <a class="hover:text-[#a95770]" href="#inicio">Início</a><a class="hover:text-[#a95770]" href="#cursos">Cursos</a><a class="hover:text-[#a95770]" href="#galeria">Galeria</a><a class="hover:text-[#a95770]" href="#avaliacoes">Avaliações</a><a class="hover:text-[#a95770]" href="#contato">Contato</a>
+    </div>
+    <a href="#inscricao" class="hidden lg:inline-flex btn-primary rounded-full px-5 py-3 text-sm font-semibold">Quero me inscrever</a>
+    <button id="menuBtn" class="lg:hidden p-2 rounded-lg border border-pink-200" aria-label="Abrir menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </nav>
+  <div id="mobileMenu" class="hidden lg:hidden px-5 pb-5 bg-[#fffaf8] border-t border-pink-100">
+    <div class="flex flex-col gap-4 py-4 text-sm"><a href="#inicio">Início</a><a href="#cursos">Cursos</a><a href="#galeria">Galeria</a><a href="#avaliacoes">Avaliações</a><a href="#contato">Contato</a><a class="btn-primary rounded-full px-5 py-3 text-center" href="#inscricao">Quero me inscrever</a></div>
+  </div>
+</header>
+
+<main>
+<section id="inicio" class="pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-[1.02fr_.98fr] gap-12 items-center">
+    <div class="reveal">
+      <span class="inline-flex items-center gap-2 rounded-full bg-[#f8e8ed] px-4 py-2 text-xs tracking-[.15em] uppercase text-[#a95770] font-bold"><span class="w-2 h-2 rounded-full bg-[#c7a56a]"></span> Beleza • Técnica • Oportunidade</span>
+      <h1 class="serif text-5xl sm:text-6xl xl:text-7xl leading-[1.08] mt-7">Seu talento pode florescer <em class="text-[#b86d83]">em cada detalhe.</em></h1>
+      <p class="mt-6 text-base sm:text-lg leading-8 text-[#79666b] max-w-xl">Aprenda nail design, descubra novas técnicas e dê os primeiros passos para transformar sua paixão em uma profissão.</p>
+      <div class="flex flex-wrap gap-3 mt-8"><a href="#cursos" class="btn-primary rounded-full px-7 py-4 font-semibold">Conhecer os cursos <span class="ml-2">↗</span></a><a href="#galeria" class="btn-outline rounded-full px-7 py-4 font-semibold">Explorar galeria</a></div>
+      <div class="flex items-center gap-5 mt-10 text-sm text-[#8b777b]"><div><strong class="block text-2xl serif text-[#a95770]">100%</strong>dedicação ao aprendizado</div><div class="w-px h-10 bg-[#ead9bd]"></div><div><strong class="block text-2xl serif text-[#a95770]">Seu</strong>próximo passo começa aqui</div></div>
+    </div>
+    <div class="relative reveal">
+      <div class="absolute -top-7 -right-5 w-32 h-32 rounded-full border border-[#d9bd91] opacity-70"></div>
+      <div class="absolute -bottom-7 -left-6 w-36 h-36 rounded-full bg-[#f7e5ea]"></div>
+      <div class="relative rounded-[2rem] overflow-hidden border-[10px] border-white shadow-2xl shadow-[#8b52631c]">
+        <img class="w-full h-[420px] sm:h-[550px] object-cover" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1100&q=85" alt="Mãos com unhas delicadas em tons rosados" onerror="this.style.background='#f1dce3';this.style.display='block'">
+      </div>
+      <div class="absolute -bottom-5 right-5 sm:right-0 bg-white rounded-2xl shadow-xl px-5 py-4 flex items-center gap-3"><span class="text-2xl">✧</span><span class="text-sm"><strong class="block">Aprenda com propósito</strong><span class="text-[#9b858a]">Um passo de cada vez</span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5"><div class="max-w-7xl mx-auto px-5"><div class="gold-line"></div></div></section>
+
+<section id="jornada" class="py-20 lg:py-24">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-14 items-center">
+    <div class="reveal">
+      <p class="text-xs tracking-[.22em] uppercase font-bold text-[#b27683]">Sua jornada começa aqui</p>
+      <h2 class="serif text-4xl sm:text-5xl mt-4 leading-tight">Do primeiro passo à <span class="text-[#b86d83]">profissionalização.</span></h2>
+      <p class="mt-6 leading-8 text-[#79666b]">Uma experiência pensada para quem deseja descobrir o universo do nail design, desenvolver habilidades e construir confiança. Aprenda no seu ritmo, pratique com atenção aos detalhes e evolua a cada nova criação.</p>
+      <div class="mt-8 space-y-5">
+        <div class="flex gap-4"><span class="w-10 h-10 shrink-0 rounded-full bg-[#f5e1e7] text-[#a95770] grid place-items-center font-bold">01</span><div><strong>Descubra</strong><p class="text-sm text-[#8b777b] mt-1">Conheça materiais, ferramentas e fundamentos.</p></div></div>
+        <div class="flex gap-4"><span class="w-10 h-10 shrink-0 rounded-full bg-[#f5e1e7] text-[#a95770] grid place-items-center font-bold">02</span><div><strong>Pratique</strong><p class="text-sm text-[#8b777b] mt-1">Desenvolva técnicas e aperfeiçoe seu acabamento.</p></div></div>
+        <div class="flex gap-4"><span class="w-10 h-10 shrink-0 rounded-full bg-[#f5e1e7] text-[#a95770] grid place-items-center font-bold">03</span><div><strong>Evolua</strong><p class="text-sm text-[#8b777b] mt-1">Construa seu portfólio e prepare seus próximos passos.</p></div></div>
+      </div>
+    </div>
+    <div class="reveal grid grid-cols-2 gap-4">
+      <img class="rounded-[1.5rem] h-64 sm:h-80 w-full object-cover mt-10" src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=700&q=80" alt="Detalhe de nail art">
+      <img class="rounded-[1.5rem] h-64 sm:h-80 w-full object-cover" src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=700&q=80" alt="Unhas decoradas em tons suaves">
+    </div>
+  </div>
+</section>
+
+<section id="cursos" class="py-20 bg-[#fff1f5]">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto reveal"><p class="text-xs tracking-[.22em] uppercase font-bold text-[#b27683]">Aprenda e desenvolva-se</p><h2 class="serif text-4xl sm:text-5xl mt-3">Cursos disponíveis</h2><p class="mt-4 text-[#79666b] leading-7">Encontre o caminho ideal para começar ou aperfeiçoar suas habilidades em nail design.</p></div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+      <article class="course-card rounded-3xl p-7 reveal"><div class="w-12 h-12 rounded-2xl bg-[#f8e7ec] grid place-items-center text-2xl">✧</div><h3 class="serif text-2xl mt-5">Fundamentos do Nail Design</h3><p class="text-sm text-[#8b777b] leading-6 mt-3">Conheça os materiais, a preparação das unhas, higiene e cuidados essenciais.</p><div class="gold-line my-5"></div><div class="flex justify-between text-sm"><span class="text-[#9b858a]">Nível iniciante</span><span class="text-[#a95770] font-semibold">Ver detalhes</span></div><a href="#inscricao" class="mt-5 inline-flex btn-outline rounded-full px-5 py-3 text-sm font-semibold">Tenho interesse ↗</a></article>
+      <article class="course-card rounded-3xl p-7 reveal"><div class="w-12 h-12 rounded-2xl bg-[#f8e7ec] grid place-items-center text-2xl">♡</div><h3 class="serif text-2xl mt-5">Alongamento em Gel</h3><p class="text-sm text-[#8b777b] leading-6 mt-3">Explore estrutura, aplicação, acabamento e manutenção do alongamento.</p><div class="gold-line my-5"></div><div class="flex justify-between text-sm"><span class="text-[#9b858a]">Nível básico</span><span class="text-[#a95770] font-semibold">Ver detalhes</span></div><a href="#inscricao" class="mt-5 inline-flex btn-outline rounded-full px-5 py-3 text-sm font-semibold">Tenho interesse ↗</a></article>
+      <article class="course-card rounded-3xl p-7 reveal"><div class="w-12 h-12 rounded-2xl bg-[#f8e7ec] grid place-items-center text-2xl">✿</div><h3 class="serif text-2xl mt-5">Nail Art & Decoração</h3><p class="text-sm text-[#8b777b] leading-6 mt-3">Desenvolva criatividade com combinações, desenhos e detalhes personalizados.</p><div class="gold-line my-5"></div><div class="flex justify-between text-sm"><span class="text-[#9b858a]">Todos os níveis</span><span class="text-[#a95770] font-semibold">Ver detalhes</span></div><a href="#inscricao" class="mt-5 inline-flex btn-outline rounded-full px-5 py-3 text-sm font-semibold">Tenho interesse ↗</a></article>
+    </div>
+    <p class="text-center text-xs text-[#9b858a] mt-7">Conteúdo, datas, valores e formatos dos cursos podem ser personalizados pela administração do site.</p>
+  </div>
+</section>
+
+<section id="galeria" class="py-20 lg:py-24">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 reveal"><div><p class="text-xs tracking-[.22em] uppercase font-bold text-[#b27683]">Inspiração em cada detalhe</p><h2 class="serif text-4xl sm:text-5xl mt-3">Galeria de unhas</h2><p class="text-[#79666b] mt-3">Ideias, estilos e acabamentos para despertar sua criatividade.</p></div><div class="flex flex-wrap gap-2" id="filters"><button class="filter active rounded-full px-4 py-2 text-sm" data-filter="todos">Todas</button><button class="filter rounded-full px-4 py-2 text-sm" data-filter="classicas">Clássicas</button><button class="filter rounded-full px-4 py-2 text-sm" data-filter="nailart">Nail art</button><button class="filter rounded-full px-4 py-2 text-sm" data-filter="alongamento">Alongamentos</button></div></div>
+    <div id="galleryGrid" class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-9">
+      <div class="gallery-card aspect-[4/5]" data-category="classicas"><img class="gallery-img" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=80" alt="Unhas clássicas delicadas"></div>
+      <div class="gallery-card aspect-[4/5]" data-category="nailart"><img class="gallery-img" src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=700&q=80" alt="Inspiração de nail art"></div>
+      <div class="gallery-card aspect-[4/5]" data-category="alongamento"><img class="gallery-img" src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=700&q=80" alt="Unhas com alongamento"></div>
+      <div class="gallery-card aspect-[4/5]" data-category="nailart"><img class="gallery-img" src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=700&q=80" alt="Detalhes de decoração"></div>
+      <div class="gallery-card aspect-[4/5]" data-category="classicas"><img class="gallery-img" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=80" alt="Estilo clássico rosado"></div>
+      <div class="gallery-card aspect-[4/5]" data-category="alongamento"><img class="gallery-img" src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=700&q=80" alt="Inspiração de alongamento"></div>
+    </div>
+    <p class="text-xs text-[#9b858a] mt-4">Imagens ilustrativas para a apresentação do projeto. Substitua pelas fotos autorais do seu trabalho quando desejar.</p>
+  </div>
+</section>
+
+<section id="avaliacoes" class="py-20 bg-[#fff1f5]">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="text-center reveal"><p class="text-xs tracking-[.22em] uppercase font-bold text-[#b27683]">Experiências que inspiram</p><h2 class="serif text-4xl sm:text-5xl mt-3">Avaliações</h2><p class="text-[#79666b] mt-4">Compartilhe sua experiência e ajude outras pessoas a conhecerem o projeto.</p></div>
+    <div class="grid md:grid-cols-3 gap-5 mt-10">
+      <article class="review-card rounded-3xl p-7 reveal"><div class="star tracking-widest">★★★★★</div><p class="mt-4 leading-7 text-[#79666b]">“O conteúdo é apresentado de forma delicada e organizada. Dá vontade de aprender cada vez mais!”</p><div class="mt-6 flex items-center gap-3"><div class="w-11 h-11 rounded-full bg-[#f1dce3] grid place-items-center text-[#a95770] font-bold">A</div><div><strong class="text-sm">Aluna demonstrativa</strong><span class="block text-xs text-[#9b858a]">Avaliação ilustrativa</span></div></div></article>
+      <article class="review-card rounded-3xl p-7 reveal"><div class="star tracking-widest">★★★★★</div><p class="mt-4 leading-7 text-[#79666b]">“Uma proposta linda para quem quer começar na área e desenvolver novas habilidades.”</p><div class="mt-6 flex items-center gap-3"><div class="w-11 h-11 rounded-full bg-[#f1dce3] grid place-items-center text-[#a95770] font-bold">M</div><div><strong class="text-sm">Aluna demonstrativa</strong><span class="block text-xs text-[#9b858a]">Avaliação ilustrativa</span></div></div></article>
+      <article class="review-card rounded-3xl p-7 reveal"><div class="star tracking-widest">★★★★★</div><p class="mt-4 leading-7 text-[#79666b]">“A galeria é cheia de referências e ajuda a explorar estilos e acabamentos diferentes.”</p><div class="mt-6 flex items-center gap-3"><div class="w-11 h-11 rounded-full bg-[#f1dce3] grid place-items-center text-[#a95770] font-bold">L</div><div><strong class="text-sm">Visitante demonstrativa</strong><span class="block text-xs text-[#9b858a]">Avaliação ilustrativa</span></div></div></article>
+    </div>
+    <div class="max-w-2xl mx-auto mt-12 bg-white rounded-3xl p-7 sm:p-9 shadow-sm reveal">
+      <h3 class="serif text-2xl text-center">Deixe sua avaliação</h3><p class="text-sm text-center text-[#8b777b] mt-2">Sua opinião é muito importante.</p>
+      <form id="reviewForm" class="mt-6 space-y-4">
+        <div><label class="block text-sm font-semibold mb-2" for="reviewName">Seu nome</label><input id="reviewName" required maxlength="60" class="w-full rounded-xl border border-[#ead9dd] px-4 py-3" placeholder="Como podemos chamar você?"></div>
+        <div><span class="block text-sm font-semibold mb-2">Sua nota</span><div id="starPicker" class="flex gap-2 text-3xl" role="radiogroup" aria-label="Escolha uma nota"></div><input type="hidden" id="ratingValue" value="5"></div>
+        <div><label class="block text-sm font-semibold mb-2" for="reviewText">Comentário</label><textarea id="reviewText" required rows="3" maxlength="500" class="w-full rounded-xl border border-[#ead9dd] px-4 py-3" placeholder="Conte como foi sua experiência..."></textarea></div>
+        <button class="btn-primary rounded-full px-7 py-3 font-semibold w-full" type="submit">Enviar avaliação</button><p id="reviewFeedback" class="text-sm text-center text-[#a95770]" aria-live="polite"></p>
+        <p class="text-xs text-center text-[#9b858a]">Demonstração: avaliações ficam apenas nesta página e não são enviadas a um servidor.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="inscricao" class="py-20 lg:py-24">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-[.9fr_1.1fr] gap-12 items-center">
+    <div class="reveal"><p class="text-xs tracking-[.22em] uppercase font-bold text-[#b27683]">Vamos começar?</p><h2 class="serif text-4xl sm:text-5xl mt-3 leading-tight">Seu próximo capítulo começa com uma <span class="text-[#b86d83]">inscrição.</span></h2><p class="mt-5 leading-8 text-[#79666b]">Preencha o formulário para demonstrar interesse. Assim, você poderá receber informações sobre os cursos, novidades e próximos passos.</p><div class="mt-8 rounded-2xl bg-[#fff1f5] p-5"><div class="text-[#b27683] text-xl">✧ Um começo especial</div><p class="text-sm text-[#79666b] mt-2">Não precisa saber tudo para começar. A prática e a dedicação fazem parte da jornada.</p></div></div>
+    <div class="bg-white rounded-[2rem] p-7 sm:p-10 shadow-xl shadow-[#8b52630d] border border-[#f1e3e6] reveal">
+      <h3 class="serif text-2xl">Formulário de inscrição</h3><p class="text-sm text-[#8b777b] mt-2">Preencha seus dados abaixo.</p>
+      <form id="signupForm" class="grid sm:grid-cols-2 gap-4 mt-7">
+        <div class="sm:col-span-2"><label for="fullName" class="block text-sm font-semibold mb-2">Nome completo</label><input id="fullName" required class="w-full rounded-xl border border-[#ead9dd] px-4 py-3" placeholder="Seu nome"></div>
+        <div><label for="email" class="block text-sm font-semibold mb-2">E-mail</label><input id="email" type="email" required class="w-full rounded-xl border border-[#ead9dd] px-4 py-3" placeholder="voce@email.com"></div>
+        <div><label for="phone" class="block text-sm font-semibold mb-2">WhatsApp</label><input id="phone" type="tel" required class="w-full rounded-xl border border-[#ead9dd] px-4 py-3" placeholder="(00) 00000-0000"></div>
+        <div class="sm:col-span-2"><label for="courseChoice" class="block text-sm font-semibold mb-2">Curso de interesse</label><select id="courseChoice" required class="w-full rounded-xl border border-[#ead9dd] px-4 py-3 bg-white"><option value="">Selecione um curso</option><option>Fundamentos do Nail Design</option><option>Alongamento em Gel</option><option>Nail Art & Decoração</option><option>Quero conhecer todos</option></select></div>
+        <div class="sm:col-span-2"><label for="message" class="block text-sm font-semibold mb-2">Mensagem (opcional)</label><textarea id="message" rows="3" class="w-full rounded-xl border border-[#ead9dd] px-4 py-3" placeholder="Conte um pouco sobre seu interesse..."></textarea></div>
+        <label class="sm:col-span-2 flex items-start gap-3 text-xs text-[#8b777b]"><input type="checkbox" required class="mt-1 accent-[#b86d83]"><span>Concordo em utilizar os dados informados para retorno sobre minha inscrição, conforme a finalidade deste formulário demonstrativo.</span></label>
+        <button type="submit" class="sm:col-span-2 btn-primary rounded-full py-4 font-semibold">Enviar inscrição</button><p id="signupFeedback" class="sm:col-span-2 text-sm text-center text-[#a95770]" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="py-20 bg-[#fff1f5]">
+  <div class="max-w-3xl mx-auto px-5">
+    <div class="text-center reveal"><p class="text-xs tracking-[.22em] uppercase font-bold text-[#b27683]">Tire suas dúvidas</p><h2 class="serif text-4xl sm:text-5xl mt-3">Perguntas frequentes</h2></div>
+    <div class="mt-10 space-y-3">
+      <div class="faq-item bg-white rounded-2xl px-6 py-5 reveal"><button class="faq-question w-full flex justify-between items-center text-left font-semibold" aria-expanded="false"><span>Preciso ter experiência para começar?</span><span class="faq-plus text-2xl text-[#b86d83]">+</span></button><div class="faq-answer"><p class="pt-3 text-sm leading-7 text-[#79666b]">Não. O curso de fundamentos é apresentado como uma opção para quem está dando os primeiros passos na área.</p></div></div>
+      <div class="faq-item bg-white rounded-2xl px-6 py-5 reveal"><button class="faq-question w-full flex justify-between items-center text-left font-semibold" aria-expanded="false"><span>Como faço minha inscrição?</span><span class="faq-plus text-2xl text-[#b86d83]">+</span></button><div class="faq-answer"><p class="pt-3 text-sm leading-7 text-[#79666b]">Preencha o formulário de inscrição nesta página e informe o curso de seu interesse. A configuração de envio real depende da integração com um serviço ou sistema de atendimento.</p></div></div>
+      <div class="faq-item bg-white rounded-2xl px-6 py-5 reveal"><button class="faq-question w-full flex justify-between items-center text-left font-semibold" aria-expanded="false"><span>Os cursos têm certificado?</span><span class="faq-plus text-2xl text-[#b86d83]">+</span></button><div class="faq-answer"><p class="pt-3 text-sm leading-7 text-[#79666b]">Essa informação deve ser confirmada pela organização do curso. Edite esta resposta quando os detalhes de certificação estiverem definidos.</p></div></div>
+      <div class="faq-item bg-white rounded-2xl px-6 py-5 reveal"><button class="faq-question w-full flex justify-between items-center text-left font-semibold" aria-expanded="false"><span>Como posso tirar outras dúvidas?</span><span class="faq-plus text-2xl text-[#b86d83]">+</span></button><div class="faq-answer"><p class="pt-3 text-sm leading-7 text-[#79666b]">Use o formulário de contato ou adicione seus canais oficiais de WhatsApp e Instagram na área de contato.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="py-20 lg:py-24">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="rounded-[2rem] bg-[#49363a] text-white p-8 sm:p-12 lg:p-16 grid lg:grid-cols-[1fr_auto] gap-10 items-center reveal">
+      <div><p class="text-xs tracking-[.22em] uppercase text-[#e4c99d] font-bold">Fale com a Nails & Beauty</p><h2 class="serif text-4xl sm:text-5xl mt-4">Vamos conversar sobre seu futuro?</h2><p class="mt-4 text-white/70 max-w-xl leading-7">Entre em contato para saber mais sobre os cursos, inscrições e novidades.</p></div>
+      <a href="#inscricao" class="inline-flex justify-center rounded-full bg-[#e8cda0] text-[#49363a] px-8 py-4 font-bold hover:bg-[#f2dfbd] transition">Entrar em contato ↗</a>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-6 mt-10 text-center">
+      <div><div class="text-2xl text-[#b86d83]">⌖</div><strong class="block mt-2">Localização</strong><p class="text-sm text-[#8b777b] mt-1">Endereço a definir</p></div>
+      <div><div class="text-2xl text-[#b86d83]">◷</div><strong class="block mt-2">Atendimento</strong><p class="text-sm text-[#8b777b] mt-1">Horários a combinar</p></div>
+      <div><div class="text-2xl text-[#b86d83]">♡</div><strong class="block mt-2">Redes sociais</strong><p class="text-sm text-[#8b777b] mt-1">Adicione seus links oficiais</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="bg-[#f8e9ed] pt-12 pb-8">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 flex flex-col md:flex-row justify-between gap-8">
+    <div><a href="#inicio" class="serif text-2xl tracking-wide">NAILS <span class="text-[#b86d83]">&</span> BEAUTY</a><p class="text-sm text-[#79666b] mt-3 max-w-sm leading-6">Beleza, criatividade e aprendizado para inspirar novos caminhos no universo do nail design.</p></div>
+    <div><strong class="text-sm">Navegação</strong><div class="grid grid-cols-2 gap-x-8 gap-y-2 mt-3 text-sm text-[#79666b]"><a href="#inicio">Início</a><a href="#cursos">Cursos</a><a href="#galeria">Galeria</a><a href="#avaliacoes">Avaliações</a><a href="#inscricao">Inscrição</a><a href="#contato">Contato</a></div></div>
+    <div><strong class="text-sm">Acompanhe</strong><p class="text-sm text-[#79666b] mt-3">Instagram: adicione seu perfil</p><p class="text-sm text-[#79666b] mt-2">WhatsApp: adicione seu número</p></div>
+  </div>
+  <div class="max-w-7xl mx-auto px-5 lg:px-8"><div class="gold-line my-8"></div><p class="text-xs text-center text-[#9b858a]">© <span id="year"></span> Nails & Beauty. Todos os direitos reservados. Projeto demonstrativo.</p></div>
+</footer>
+<a href="#contato" aria-label="Ir para contato" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#a95770] text-white shadow-xl grid place-items-center text-2xl hover:scale-105 transition">♡</a>
+
+<script>
+  const menuBtn=document.getElementById('menuBtn'), mobileMenu=document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click',()=>{const open=mobileMenu.classList.toggle('hidden')===false;menuBtn.setAttribute('aria-expanded',String(open));});
+  mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mobileMenu.classList.add('hidden');menuBtn.setAttribute('aria-expanded','false')}));
+  document.querySelectorAll('#filters button').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+    document.querySelectorAll('.gallery-card').forEach(card=>{card.style.display=(btn.dataset.filter==='todos'||card.dataset.category===btn.dataset.filter)?'block':'none'});
+  }));
+  document.querySelectorAll('.faq-question').forEach(btn=>btn.addEventListener('click',()=>{const item=btn.closest('.faq-item');item.classList.toggle('open');btn.setAttribute('aria-expanded',String(item.classList.contains('open')))}));
+  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  document.getElementById('year').textContent=new Date().getFullYear();
+
+  let selectedRating=5;
+  const picker=document.getElementById('starPicker');
+  function drawStars(){picker.innerHTML='';for(let i=1;i<=5;i++){const b=document.createElement('button');b.type='button';b.textContent='★';b.setAttribute('aria-label',i+' estrelas');b.setAttribute('aria-checked',String(i===selectedRating));b.setAttribute('role','radio');b.style.color=i<=selectedRating?'#c7a56a':'#e7dadd';b.addEventListener('click',()=>{selectedRating=i;document.getElementById('ratingValue').value=i;drawStars()});picker.appendChild(b)}}
+  drawStars();
+  document.getElementById('reviewForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('reviewFeedback').textContent='Obrigada, '+document.getElementById('reviewName').value+'! Sua avaliação demonstrativa foi registrada nesta página.';e.target.reset();selectedRating=5;drawStars()});
+  document.getElementById('signupForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('signupFeedback').textContent='Inscrição demonstrativa preenchida com sucesso! Para receber dados de verdade, conecte este formulário a um serviço de envio.';e.target.reset()});
+</script>
+</body>
+</html>

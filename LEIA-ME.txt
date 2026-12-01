@@ -1,0 +1,16 @@
+NAILS & BEAUTY — SITE DEMONSTRATIVO
+
+Como abrir:
+1. Extraia o arquivo ZIP.
+2. Abra index.html em um navegador atualizado.
+3. É necessária conexão com a internet para carregar Tailwind CSS, Google Fonts e as imagens externas.
+
+Personalização antes de publicar:
+- Troque as imagens ilustrativas da galeria e do banner por fotos autorais.
+- Atualize os dados de contato, endereço, horários e links de redes sociais.
+- Ajuste os cursos, valores, datas e informações de certificação.
+- Os formulários funcionam como demonstração no navegador, mas ainda não enviam dados para um servidor. Para inscrições e avaliações reais, conecte-os a um backend ou serviço de formulários.
+- Os depoimentos exibidos são exemplos ilustrativos, não avaliações reais.
+
+Tecnologias:
+HTML, Tailwind CSS via CDN, CSS personalizado e JavaScript puro.
